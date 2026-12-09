@@ -1,0 +1,100 @@
+// =====================================================================
+// DAX for the Operations Performance Dashboard
+// Paste each into: Modeling > New measure  (or New table for 'Date').
+// Table names assume: Orders, Employees, Customers, 'Date'.
+// Put all measures in one place (e.g. a blank "_Measures" table) to keep the model tidy.
+// =====================================================================
+
+// ---------- Date table (Modeling > New table) ----------
+Date =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Month Num", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Is Peak Season", IF ( MONTH ( [Date] ) IN { 10, 11, 12 }, "Peak Season", "Off Season" )
+)
+// Then: right-click Date table > Mark as date table. Sort "Month" by "Month Num".
+
+// ---------- Volume ----------
+Total Orders = COUNTROWS ( Orders )
+
+Completed Orders =
+CALCULATE ( [Total Orders], Orders[Status] = "Completed" )
+
+Backlog (Open + On Hold) =
+CALCULATE ( [Total Orders], Orders[Status] IN { "Open", "On Hold" } )
+
+Completion % = DIVIDE ( [Completed Orders], [Total Orders] )
+
+// ---------- Speed & quality ----------
+Avg Days to Complete = AVERAGE ( Orders[DaysToComplete] )
+
+SLA Met % =
+DIVIDE (
+    CALCULATE ( [Total Orders], Orders[MetSLA] = "Y" ),
+    CALCULATE ( [Total Orders], NOT ISBLANK ( Orders[MetSLA] ) )
+)
+
+Error-Free % =
+DIVIDE (
+    CALCULATE ( [Completed Orders], Orders[ErrorFree] = "Y" ),
+    [Completed Orders]
+)
+
+// ---------- Money ----------
+Revenue = SUM ( Orders[OrderRevenue] )
+
+Total Cost = SUM ( Orders[StaffCost] ) + SUM ( Orders[MaterialCost] )
+
+Gross Margin = [Revenue] - [Total Cost]
+
+Gross Margin % = DIVIDE ( [Gross Margin], [Revenue] )
+
+Avg Revenue per Order = DIVIDE ( [Revenue], [Completed Orders] )
+
+// ---------- Employee productivity ----------
+Productive Hours = SUM ( Orders[HandlingHours] )
+
+// Assumption: 1,600 available working hours per employee per year.
+// Months in the current filter come from the Date table, so the number adjusts to any slicer.
+Available Hours =
+VAR MonthsInView = DISTINCTCOUNT ( 'Date'[Year-Month] )
+VAR Staff = DISTINCTCOUNT ( Orders[EmployeeID] )
+RETURN Staff * 1600 / 12 * MonthsInView
+
+Utilization % = DIVIDE ( [Productive Hours], [Available Hours] )
+
+// ---------- Time intelligence (needs the marked Date table) ----------
+Revenue YTD = TOTALYTD ( [Revenue], 'Date'[Date] )
+
+Revenue Prior Year = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue Prior Year], [Revenue Prior Year] )
+
+Orders Last Month = CALCULATE ( [Total Orders], DATEADD ( 'Date'[Date], -1, MONTH ) )
+
+// ---------- Ranking & conditional formatting ----------
+Employee Rank by Hours =
+RANKX ( ALL ( Employees[EmployeeName] ), [Productive Hours], , DESC )
+
+SLA Color =
+SWITCH ( TRUE (),
+    [SLA Met %] >= 0.95, "#2E7D32",   // green
+    [SLA Met %] >= 0.90, "#F9A825",   // amber
+    "#C62828" )                       // red
+// Use: visual > Format > conditional formatting > Field value > SLA Color
+
+// ---------- Data-quality card ----------
+Rows Flagged for Review =
+CALCULATE ( [Total Orders],
+    FILTER ( Orders,
+        Orders[EmployeeID] = "UNASSIGNED" || Orders[HoursImputed] = "Y" || Orders[DateIssue] = "Y" ) )
+
+// ---------- Example CALCULATED COLUMN (compare with measures above) ----------
+// Add on the Orders table (Modeling > New column). Stored per row.
+// Age Bucket =
+// VAR Age = DATEDIFF ( Orders[OrderDate], DATE ( 2026, 12, 1 ), DAY )
+// RETURN SWITCH ( TRUE (), Age <= 7, "0-7 days", Age <= 30, "8-30 days", Age <= 90, "31-90 days", "90+ days" )

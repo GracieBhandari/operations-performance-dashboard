@@ -1,0 +1,6 @@
+OrderType,CompletedOrders,AvgDays,SLATargetDays,SLAMetPct
+Bulk,525,6.37,10,84.4
+Custom,554,3.08,5,88.3
+Standard,2220,3.08,5,89.2
+Express,1548,0.97,2,97.5
+Same-Day,543,0.0,1,100.0

@@ -1,0 +1,61 @@
+CustomerID,CustomerName,Segment,Region,AccountType
+C001,Orange Outfitters 01,Education,South,Contract
+C002,Coastal Partners 02,Retail,North,Contract
+C003,Metro Partners 03,Retail,West,Non-Contract
+C004,Valley Outfitters 04,Wholesale,South,Non-Contract
+C005,Harbor Group 05,Government,South,Contract
+C006,Metro Partners 06,Small Business,South,Non-Contract
+C007,Coastal Trading Co 07,Retail,East,Non-Contract
+C008,Harbor Enterprises 08,Corporate,East,Contract
+C009,Golden Holdings 09,Government,West,Contract
+C010,Summit Enterprises 10,Corporate,East,Non-Contract
+C011,Metro Outfitters 11,Education,South,Contract
+C012,Golden Supplies 12,Education,North,Contract
+C013,Summit Holdings 13,Wholesale,North,Non-Contract
+C014,Golden Partners 14,Small Business,North,Contract
+C015,Orange Outfitters 15,Government,North,Non-Contract
+C016,Summit Market 16,Small Business,North,Non-Contract
+C017,Summit Supplies 17,Education,East,Contract
+C018,Valley Group 18,Wholesale,North,Non-Contract
+C019,Pacific Supplies 19,Small Business,East,Non-Contract
+C020,Pacific Enterprises 20,Wholesale,North,Contract
+C021,Golden Supplies 21,Government,South,Contract
+C022,Golden Group 22,Government,East,Non-Contract
+C023,Coastal Partners 23,Wholesale,West,Non-Contract
+C024,Golden Supplies 24,Small Business,South,Contract
+C025,Valley Trading Co 25,Retail,South,Contract
+C026,Harbor Trading Co 26,Retail,South,Contract
+C027,Valley Supplies 27,Retail,South,Non-Contract
+C028,Golden Enterprises 28,Government,South,Non-Contract
+C029,Golden Holdings 29,Wholesale,South,Contract
+C030,Metro Outfitters 30,Retail,West,Non-Contract
+C031,Pacific Supplies 31,Small Business,North,Non-Contract
+C032,Valley Supplies 32,Government,South,Contract
+C033,Golden Group 33,Wholesale,West,Contract
+C034,Golden Enterprises 34,Corporate,North,Non-Contract
+C035,Harbor Trading Co 35,Education,North,Contract
+C036,Summit Holdings 36,Wholesale,West,Non-Contract
+C037,Metro Trading Co 37,Wholesale,South,Non-Contract
+C038,Metro Partners 38,Retail,West,Non-Contract
+C039,Golden Group 39,Small Business,South,Non-Contract
+C040,Pacific Trading Co 40,Wholesale,East,Contract
+C041,Golden Group 41,Retail,North,Contract
+C042,Harbor Supplies 42,Wholesale,South,Non-Contract
+C043,Coastal Trading Co 43,Retail,North,Non-Contract
+C044,Valley Partners 44,Government,South,Non-Contract
+C045,Orange Holdings 45,Wholesale,South,Non-Contract
+C046,Valley Supplies 46,Small Business,North,Non-Contract
+C047,Harbor Supplies 47,Education,South,Non-Contract
+C048,Valley Supplies 48,Wholesale,South,Non-Contract
+C049,Summit Market 49,Corporate,East,Contract
+C050,Orange Supplies 50,Government,South,Non-Contract
+C051,Harbor Group 51,Retail,East,Non-Contract
+C052,Coastal Outfitters 52,Education,South,Non-Contract
+C053,Golden Partners 53,Education,North,Contract
+C054,Metro Partners 54,Government,North,Contract
+C055,Summit Partners 55,Corporate,South,Non-Contract
+C056,Metro Trading Co 56,Education,North,Contract
+C057,Summit Trading Co 57,Government,East,Contract
+C058,Summit Trading Co 58,Small Business,East,Non-Contract
+C059,Valley Enterprises 59,Retail,South,Contract
+C060,Metro Group 60,Corporate,South,Contract

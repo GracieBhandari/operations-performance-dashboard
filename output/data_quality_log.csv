@@ -1,0 +1,10 @@
+Rule,RowsAffected,Action
+Exact duplicate rows,60,Removed
+Inconsistent text (case/spaces) in Status/Region,30,Standardised with strip + title case
+US-style dates (MM/DD/YYYY) mixed with ISO dates,30,Parsed to one Date type (YYYY-MM-DD)
+Missing EmployeeID,30,"Set to 'UNASSIGNED' (kept row, flagged)"
+Negative HandlingHours,30,Converted to positive (sign typo)
+HandlingHours > 40,30,"Replaced with order-type median, flagged HoursImputed=Y"
+CompletedDate earlier than OrderDate,27,"Completion date cleared, flagged DateIssue=Y"
+Missing OrderRevenue,30,Recalculated with pricing rule (hours*145 + materials*1.25)
+Row count,6060,6060 raw rows -> 6000 clean rows

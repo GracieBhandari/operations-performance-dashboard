@@ -1,0 +1,18 @@
+EmployeeID,EmployeeName,Region,Role,HireDate
+E001,Alex Nguyen,North,Team Lead,2023-04-26
+E002,Maria Lopez,South,Senior Associate,2017-07-03
+E003,James Smith,East,Team Lead,2022-08-03
+E004,Priya Nguyen,West,Trainee,2015-05-11
+E005,Daniel Garcia,North,Team Lead,2017-06-14
+E006,Sofia Patel,South,Team Lead,2021-04-17
+E007,Kevin Patel,East,Trainee,2017-06-21
+E008,Linda Chen,West,Associate,2024-01-29
+E009,Omar Garcia,North,Senior Associate,2022-10-30
+E010,Grace Brown,South,Associate,2018-02-12
+E011,Ryan Smith,East,Senior Associate,2023-07-25
+E012,Elena Kim,West,Team Lead,2016-01-15
+E013,Victor Brown,North,Team Lead,2019-01-10
+E014,Nina Kim,South,Associate,2024-01-19
+E015,Tom Garcia,East,Trainee,2021-01-05
+E016,Aisha Nguyen,West,Trainee,2015-11-19
+UNASSIGNED,Unassigned,Unknown,Unknown,

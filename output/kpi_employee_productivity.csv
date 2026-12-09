@@ -1,0 +1,18 @@
+EmployeeName,Region,Role,Orders,ProductiveHours,UtilizationPct,ErrorFreePct
+Tom Garcia,East,Trainee,374,2100.7,68.5,81.3
+Elena Kim,West,Team Lead,384,2090.7,68.2,81.0
+Sofia Patel,South,Team Lead,387,2029.2,66.2,79.6
+Victor Brown,North,Team Lead,385,1959.2,63.9,81.3
+Maria Lopez,South,Senior Associate,359,1951.1,63.6,82.2
+Daniel Garcia,North,Team Lead,378,1951.1,63.6,80.7
+James Smith,East,Team Lead,378,1916.0,62.5,82.0
+Ryan Smith,East,Senior Associate,354,1885.3,61.5,80.8
+Priya Nguyen,West,Trainee,357,1883.8,61.4,84.0
+Nina Kim,South,Associate,386,1862.9,60.7,77.2
+Linda Chen,West,Associate,373,1841.9,60.1,80.2
+Grace Brown,South,Associate,377,1826.7,59.6,80.1
+Kevin Patel,East,Trainee,363,1815.1,59.2,82.9
+Aisha Nguyen,West,Trainee,362,1796.7,58.6,77.6
+Omar Garcia,North,Senior Associate,378,1745.1,56.9,79.9
+Alex Nguyen,North,Team Lead,375,1715.6,55.9,78.9
+Unassigned,Unknown,Unknown,30,128.4,4.2,63.3

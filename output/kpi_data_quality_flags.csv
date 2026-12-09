@@ -1,0 +1,5 @@
+Issue,Rows
+Unassigned employee,30
+Hours imputed (outlier),30
+Completion date invalid,27
+Orphan customer (no match in dim_customer),0
