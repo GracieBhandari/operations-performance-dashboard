@@ -14,6 +14,11 @@ raw CSVs ──> Python cleaning ──> SQLite star schema ──> SQL KPI quer
                                                          region, staff, SLA)  ──> Power BI (DAX + Power Query)
 ```
 
+## Dashboard layout preview
+![Dashboard layout preview](output/dashboard_preview.png)
+
+*Layout preview generated from the project's query results (Python/matplotlib). The Power BI build steps and DAX measures are in the `powerbi/` folder.*
+
 ## Folder structure
 ```
 operations-performance-dashboard/
